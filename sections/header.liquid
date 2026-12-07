@@ -1,0 +1,16 @@
+{% assign nav_menu = section.settings.menu %}
+<div class="announcement">{{ section.settings.announcement | escape }}</div>
+<header class="site-header">
+  <div class="header-inner page-width">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span></button>
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home"><span class="brand-mark">AJ</span><span class="brand-name">{{ shop.name | default: 'AJ Brand Shoes' }}<small>STEP INTO STYLE</small></span></a>
+    <nav class="main-nav" aria-label="Main navigation" data-menu>
+      {% if nav_menu != blank %}{% for link in nav_menu.links %}<a href="{{ link.url }}">{{ link.title }}</a>{% endfor %}{% else %}<a href="{{ routes.root_url }}">Home</a><a href="{{ routes.all_products_collection_url }}">Shop</a><a href="/pages/about">Our Story</a><a href="/pages/contact">Contact</a>{% endif %}
+    </nav>
+    <div class="header-actions">
+      <form class="search-form" action="{{ routes.search_url }}" method="get" role="search"><label class="visually-hidden" for="HeaderSearch">Search products</label><input id="HeaderSearch" type="search" name="q" placeholder="Search shoes…"><button type="submit" aria-label="Search">⌕</button></form>
+      <a class="cart-link" href="{{ routes.cart_url }}" aria-label="Shopping cart">Bag <span class="cart-count">{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+{% schema %}{"name":"AJ header","settings":[{"type":"text","id":"announcement","label":"Announcement bar","default":"Complimentary shipping on orders over $100"},{"type":"link_list","id":"menu","label":"Navigation menu"}],"presets":[{"name":"AJ header"}]}{% endschema %}

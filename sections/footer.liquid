@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="page-width footer-grid">
+    <div><a class="brand footer-brand" href="{{ routes.root_url }}"><span class="brand-mark">AJ</span><span class="brand-name">{{ shop.name | default: 'AJ Brand Shoes' }}<small>STEP INTO STYLE</small></span></a><p class="footer-note">Everyday confidence starts with the right pair. Discover footwear made for wherever life takes you.</p></div>
+    <div><h3>Explore</h3><a href="{{ routes.all_products_collection_url }}">Shop all shoes</a><a href="/pages/about">Our story</a><a href="/pages/contact">Contact</a></div>
+    <div><h3>We're here to help</h3><a href="/policies/shipping-policy">Shipping</a><a href="/policies/refund-policy">Returns</a><a href="/policies/privacy-policy">Privacy</a></div>
+    <div><h3>Stay in the loop</h3><p>New drops, fresh fits, and occasional good news.</p>{% form 'customer', class: 'newsletter-form' %}<input type="hidden" name="contact[tags]" value="newsletter"><label class="visually-hidden" for="FooterEmail">Email address</label><input id="FooterEmail" type="email" name="contact[email]" placeholder="Your email address" required><button type="submit" aria-label="Subscribe">→</button>{% if form.posted_successfully? %}<p class="form-success">Thanks for subscribing!</p>{% endif %}{% if form.errors %}<div class="form-error">{{ form.errors | default_errors }}</div>{% endif %}{% endform %}</div>
+  </div>
+  <div class="footer-bottom page-width"><span>© {{ 'now' | date: '%Y' }} {{ shop.name | default: 'AJ Brand Shoes' }}. All rights reserved.</span><span>Prices shown in {{ cart.currency.iso_code | default: shop.currency }}.</span></div>
+</footer>
+{% schema %}{"name":"AJ footer","settings":[],"presets":[{"name":"AJ footer"}]}{% endschema %}

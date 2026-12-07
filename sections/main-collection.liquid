@@ -1,0 +1,5 @@
+<section class="section page-width collection-section">
+  <div class="collection-heading"><p class="eyebrow">THE AJ EDIT</p><h1>{{ collection.title | escape }}</h1>{% if collection.description != blank %}<div class="rte collection-description">{{ collection.description }}</div>{% endif %}<p class="results-count">{{ collection.products_count }} thoughtfully chosen styles</p></div>
+  {% paginate collection.products by 12 %}<div class="product-grid">{% for product in collection.products %}{% render 'product-card', product: product %}{% else %}<div class="empty-products"><h3>No products yet</h3><p>Add your shoes in Shopify Admin → Products, then they will appear here.</p></div>{% endfor %}</div>{% if paginate.pages > 1 %}<nav class="pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{% endif %}{% endpaginate %}
+</section>
+{% schema %}{"name":"Collection products","settings":[],"presets":[{"name":"Collection products"}]}{% endschema %}

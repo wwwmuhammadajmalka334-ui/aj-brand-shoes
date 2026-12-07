@@ -1,0 +1,8 @@
+{% assign card_product = product %}
+<article class="product-card">
+  <a class="product-image-wrap" href="{{ card_product.url }}">
+    {% if card_product.featured_image %}{{ card_product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', class: 'product-image', alt: card_product.featured_image.alt | default: card_product.title }}{% else %}<div class="product-image-placeholder"><span>AJ</span></div>{% endif %}
+    {% if card_product.compare_at_price > card_product.price %}<span class="product-badge">Sale</span>{% elsif card_product.available == false %}<span class="product-badge badge-muted">Sold out</span>{% endif %}
+  </a>
+  <div class="product-info"><div><a class="product-title" href="{{ card_product.url }}">{{ card_product.title | escape }}</a>{% if card_product.vendor != blank %}<p class="product-vendor">{{ card_product.vendor | escape }}</p>{% endif %}</div><span class="product-price">{% if card_product.compare_at_price > card_product.price %}<s>{{ card_product.compare_at_price | money }}</s> {% endif %}{{ card_product.price | money }}</span></div>
+</article>

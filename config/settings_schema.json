@@ -1,0 +1,4 @@
+[
+  {"name":"Theme information","theme_name":"AJ Brand Shoes","theme_version":"1.0.0","theme_author":"AJ Brand Shoes"," theme_documentation_url":"https://help.shopify.com/","theme_support_url":"https://help.shopify.com/"},
+  {"name":"Brand colors","settings":[{"type":"color","id":"color_ink","label":"Ink","default":"#171714"},{"type":"color","id":"color_copper","label":"Copper","default":"#bd704e"},{"type":"color","id":"color_cream","label":"Cream","default":"#f7f4ef"}]}
+]
